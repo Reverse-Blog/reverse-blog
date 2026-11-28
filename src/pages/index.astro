@@ -68,7 +68,7 @@ interface Project {
 const projects: Project[] = [
 	{
 		name: 'Eagle',
-		description: 'Collects and organizes public information about companies, products, and digital entities.',
+		description: 'Gathers and organizes public information on companies, products, and digital entities.',
 		tags: ['osint', 'research', 'intelligence'],
 		link: 'https://github.com/Reverse-Blog/eagle',
 		status: 'active',
@@ -84,7 +84,7 @@ const projects: Project[] = [
 	},
 	{
 		name: 'Reverse Blog',
-		description: 'A cybersecurity research blog covering browsers, operating systems, and network protocols.',
+		description: 'A cybersecurity blog covering research into browsers, operating systems, and networks.',
 		tags: ['security', 'research', 'blog'],
 		link: 'https://github.com/Reverse-Blog/reverse-blog',
 		status: 'active',
@@ -92,14 +92,14 @@ const projects: Project[] = [
 	},
 	{
 		name: 'Glasshouse',
-		description: 'A browser sandbox for analyzing JavaScript and observing browser API activity.',
+		description: 'A browser sandbox for analyzing JavaScript and observing website interactions with APIs.',
 		tags: ['browser', 'malware-analysis', 'javascript'],
 		status: 'research',
 		visibility: 'closed-source',
 	},
 	{
 		name: 'Wobfus',
-		description: 'A JavaScript obfuscator with an interactive browser playground.',
+		description: 'A JavaScript obfuscator and browser playground to edit, obfuscate, and run code.',
 		tags: ['web', 'javascript', 'obfuscation'],
 		link: 'https://github.com/Reverse-Blog/wobfus',
 		status: 'active',
@@ -107,14 +107,14 @@ const projects: Project[] = [
 	},
 	{
 		name: 'hcaptcha-deob',
-		description: 'Research into deobfuscating hCaptcha anti-bot scripts.',
+		description: 'Research into deobfuscating hCaptcha anti-bot scripts and understanding their structure.',
 		tags: ['web', 'javascript', 'deobfuscation'],
 		status: 'research',
 		visibility: 'closed-source',
 	},
 	{
 		name: 'akamai-deob',
-		description: 'Research into deobfuscating Akamai anti-bot scripts.',
+		description: 'Research into deobfuscating Akamai anti-bot scripts and understanding their structure.',
 		tags: ['web', 'javascript', 'deobfuscation'],
 		link: 'https://github.com/rxob/akamai-deob',
 		status: 'research',
@@ -122,7 +122,7 @@ const projects: Project[] = [
 	},
 	{
 		name: 'unclearable-cookie',
-		description: 'Recreates a deleted cookie while the browser tab remains open.',
+		description: 'Recreates a deleted cookie while the browser tab remains open, even after manual removal.',
 		tags: ['web', 'browser', 'cookies'],
 		link: 'https://github.com/Reverse-Blog/unclearable-cookie',
 		status: 'active',
@@ -250,7 +250,7 @@ const formatDate = (date: Date) =>
 					</h2>
 					<p class="mt-2 text-sm opacity-60">What we are building and researching.</p>
 				</div>
-				<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<ul class="grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-3">
 					{projects.map((project) => (
 						<li class="card min-w-0 border border-base-content/10 bg-base-100">
 							<div class="card-body min-w-0 p-5">

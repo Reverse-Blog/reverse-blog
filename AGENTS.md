@@ -21,6 +21,7 @@ Write code for people first: it should be easy to read, review, debug, and exten
 - Handle loading, empty, and error states where a user-facing flow can reach them.
 - Use TypeScript types or Astro/frontmatter interfaces when they clarify component contracts.
 - Keep styling maintainable: reuse existing CSS conventions, avoid one-off hacks, and make responsive behavior intentional.
+- Keep project card descriptions concise and similar in length so cards look evenly filled.
 - Write comments only when they explain why something exists or clarify non-obvious logic.
 - Before finishing, run the smallest relevant check such as formatting, linting, type checking, or a production build when available.
 
