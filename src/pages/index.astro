@@ -1,0 +1,437 @@
+---
+import { getCollection } from 'astro:content';
+import SeoHead from '../components/SeoHead.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/app.css';
+
+interface TeamMember {
+	handle: string;
+	role: string;
+	focus: string;
+	link?: string;
+	avatar?: string;
+}
+
+const teamMembers: TeamMember[] = [
+	{
+		handle: '0xtem',
+		role: 'Jack of All Trades',
+		focus: 'Does whatever he can pull off, and he can pull off a lot.',
+		link: 'https://github.com/0xtem',
+		avatar: '/team/sudo-iudo.png',
+	},
+	{
+		handle: 'rxob',
+		role: 'Web Reverse Engineer',
+		focus: 'Web app internals, JavaScript deobfuscation, and API analysis.',
+		link: 'https://github.com/rxob',
+		avatar: '/team/rxob.png',
+	},
+	{
+		handle: 'mirivan',
+		role: 'Android Reverse Engineer',
+		focus: 'Android internals, APK analysis, and mobile malware research.',
+		link: 'https://gitlab.com/Mirivan',
+		avatar: '/team/mirivan.png',
+	},
+	{
+		handle: 'llervkll',
+		role: 'Relations Manager',
+		focus: 'Partnerships, community, and communications for the team.',
+		link: 'mailto:we@reverse.blog',
+		avatar: '/team/llervkll.png',
+	},
+	{
+		handle: 'basota',
+		role: 'OSINT Specialist',
+		focus: 'Open-source intelligence, markets, and business model research.',
+		link: 'https://steamcommunity.com/profiles/76561199830623174',
+		avatar: '/team/basota.png',
+	},
+	{
+		handle: 'killua',
+		role: 'Social Engineer',
+		focus: 'Human factor research, phishing tactics, and social engineering.',
+		avatar: '/team/killua.png',
+	},
+];
+
+interface Project {
+	name: string;
+	description: string;
+	tags: string[];
+	link?: string;
+	status: 'active' | 'research' | 'archived';
+	visibility: 'closed-source' | 'open-source';
+}
+
+const projects: Project[] = [
+	{
+		name: 'Eagle',
+		description: 'Collects and organizes public information about companies, products, and digital entities.',
+		tags: ['osint', 'research', 'intelligence'],
+		link: 'https://github.com/Reverse-Blog/eagle',
+		status: 'active',
+		visibility: 'closed-source',
+	},
+	{
+		name: 'Visor',
+		description: 'Discovers internet-facing network assets and organizes public information about them.',
+		tags: ['network', 'osint', 'discovery'],
+		link: 'https://github.com/Reverse-Blog/visor',
+		status: 'active',
+		visibility: 'closed-source',
+	},
+	{
+		name: 'Reverse Blog',
+		description: 'A cybersecurity research blog covering browsers, operating systems, and network protocols.',
+		tags: ['security', 'research', 'blog'],
+		link: 'https://github.com/Reverse-Blog/reverse-blog',
+		status: 'active',
+		visibility: 'closed-source',
+	},
+	{
+		name: 'Glasshouse',
+		description: 'A browser sandbox for analyzing JavaScript and observing browser API activity.',
+		tags: ['browser', 'malware-analysis', 'javascript'],
+		status: 'research',
+		visibility: 'closed-source',
+	},
+	{
+		name: 'Wobfus',
+		description: 'A JavaScript obfuscator with an interactive browser playground.',
+		tags: ['web', 'javascript', 'obfuscation'],
+		link: 'https://github.com/Reverse-Blog/wobfus',
+		status: 'active',
+		visibility: 'closed-source',
+	},
+	{
+		name: 'unclearable-cookie',
+		description: 'Recreates a deleted cookie while the browser tab remains open.',
+		tags: ['web', 'browser', 'cookies'],
+		link: 'https://github.com/Reverse-Blog/unclearable-cookie',
+		status: 'active',
+		visibility: 'open-source',
+	},
+	{
+		name: 'hcaptcha-deob',
+		description: 'Research into deobfuscating hCaptcha anti-bot scripts.',
+		tags: ['web', 'javascript', 'deobfuscation'],
+		status: 'research',
+		visibility: 'closed-source',
+	},
+	{
+		name: 'akamai-deob',
+		description: 'Research into deobfuscating Akamai anti-bot scripts.',
+		tags: ['web', 'javascript', 'deobfuscation'],
+		link: 'https://github.com/rxob/akamai-deob',
+		status: 'research',
+		visibility: 'open-source',
+	},
+];
+
+const pgpPublicKey = `-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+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
+=L5a+
+-----END PGP PUBLIC KEY BLOCK-----`;
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const formatDate = (date: Date) =>
+	new Intl.DateTimeFormat('en', {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric',
+	}).format(date);
+---
+
+<!doctype html>
+<html lang="en" data-theme="dim">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<SeoHead
+			title="Reverse / cybersecurity research, reverse engineering, and systems"
+			description="Reverse is an independent cybersecurity research blog exploring reverse engineering, browsers, operating systems, network protocols, and the business systems behind modern technology."
+		/>
+	</head>
+	<body class="flex min-h-screen flex-col bg-base-200 text-base-content">
+		<main class="mx-auto w-full max-w-5xl flex-1 px-4 pb-12 pt-6 sm:px-6 sm:pt-12">
+			<SiteHeader />
+			<header class="mb-10 max-w-2xl">
+				<h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
+					Notes from the lab.
+				</h1>
+				<p class="mt-4 text-md opacity-70">
+					We are a team of cybersecurity researchers studying and
+					dissecting complex systems at every level - from browsers, operating
+					systems, and network protocols to markets and business models. Our goal
+					is to uncover hidden mechanisms, vulnerabilities, and patterns that
+					are not visible on the surface.
+				</p>
+				<div class="mt-6 flex flex-wrap items-center gap-2">
+					<button
+						class="btn btn-soft btn-sm"
+						type="button"
+						data-copy-email="we@reverse.blog"
+						title="Click to copy"
+					>
+						<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current">
+							<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+						</svg>
+						<span data-copy-label>we@reverse.blog</span>
+					</button>
+					<button
+						class="btn btn-soft btn-sm"
+						type="button"
+						data-copy-pgp-key={pgpPublicKey}
+					>
+						<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current">
+							<path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z" />
+						</svg>
+						<span data-copy-label>Copy PGP key</span>
+					</button>
+				</div>
+			</header>
+
+			<section id="projects" aria-labelledby="projects-heading" class="mt-12 border-t border-base-content/10 pt-8">
+				<div class="mb-6">
+					<h2 id="projects-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">
+						Our projects
+					</h2>
+					<p class="mt-2 text-sm opacity-60">What we are building and researching.</p>
+				</div>
+				<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+					{projects.map((project) => (
+						<li class="card min-w-0 border border-base-content/10 bg-base-100">
+							<div class="card-body min-w-0 p-5">
+								<div class="flex items-center justify-between gap-2">
+									{project.link ? (
+										<a
+											class="link link-hover min-w-0 break-words text-base font-semibold"
+											href={project.link}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											{project.name}
+										</a>
+									) : (
+										<span class="min-w-0 break-words text-base font-semibold">{project.name}</span>
+									)}
+									{project.visibility === 'closed-source' ? (
+										<span class="badge badge-sm badge-neutral shrink-0">CLOSED SOURCE</span>
+									) : (
+										<span class="badge badge-sm badge-outline shrink-0">OPEN SOURCE</span>
+									)}
+								</div>
+								<p class="mt-2 flex-1 text-sm leading-relaxed opacity-70">
+									{project.description}
+								</p>
+								{project.tags.length > 0 && (
+									<ul class="mt-3 flex min-w-0 flex-wrap gap-2">
+										{project.tags.slice(0, 3).map((tag) => (
+											<li class="badge badge-ghost badge-sm min-w-0 max-w-full" title={tag}>
+												<span class="truncate">{tag}</span>
+											</li>
+										))}
+									</ul>
+								)}
+							</div>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section id="team" aria-labelledby="team-heading" class="mt-12 border-t border-base-content/10 pt-8">
+				<div class="mb-6">
+					<h2 id="team-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">
+						Our team
+					</h2>
+					<p class="mt-2 text-sm opacity-60">The people behind Reverse.</p>
+				</div>
+				<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+					{teamMembers.map((member) => (
+						<li class="card border border-base-content/10 bg-base-100">
+							<div class="card-body p-5">
+								<div class="flex items-center gap-4">
+									{member.avatar ? (
+										<div class="avatar">
+											<div class="size-12 rounded-box">
+												<img src={member.avatar} alt={`Avatar of @${member.handle}`} />
+											</div>
+										</div>
+									) : (
+										<div class="avatar avatar-placeholder" aria-hidden="true">
+											<div class="size-12 rounded-box bg-primary/10 text-primary">
+												<span class="font-mono text-lg font-semibold">
+													{member.handle.slice(0, 2).toUpperCase()}
+												</span>
+											</div>
+										</div>
+									)}
+									<div>
+										{member.link ? (
+											<a
+												class="link link-hover font-mono text-sm font-semibold"
+												href={member.link}
+												target="_blank"
+												rel="noopener noreferrer"
+											>
+												@{member.handle}
+											</a>
+										) : (
+											<span class="font-mono text-sm font-semibold">@{member.handle}</span>
+										)}
+										<p class="text-xs font-semibold uppercase tracking-wide text-primary">
+											{member.role}
+										</p>
+									</div>
+								</div>
+								<p class="mt-3 text-sm leading-relaxed opacity-70">{member.focus}</p>
+							</div>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section id="articles" aria-labelledby="articles-heading" class="mt-12 border-t border-base-content/10 pt-8">
+				<div class="mb-6">
+					<h2 id="articles-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">
+						Articles
+					</h2>
+					<p class="mt-2 text-sm opacity-60">Research notes and write-ups from the lab.</p>
+				</div>
+				{posts.length > 0 ? (
+					<div class="grid gap-5 md:grid-cols-2">
+						{posts.map((post) => (
+							<article class="card border border-base-content/10 bg-base-100 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+								<div class="card-body">
+									<div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide opacity-60">
+										<time datetime={post.data.pubDate.toISOString()}>
+											{formatDate(post.data.pubDate)}
+										</time>
+										<span aria-hidden="true">·</span>
+										<span>{post.data.author}</span>
+									</div>
+									<h3 class="card-title mt-2 text-2xl">
+										<a class="hover:text-primary" href={`/blog/${post.id}/`}>
+											{post.data.title}
+										</a>
+									</h3>
+									<p class="mt-2 flex-1 leading-relaxed opacity-75">{post.data.description}</p>
+									{post.data.tags.length > 0 && (
+										<div class="mt-5 flex flex-wrap gap-2">
+											{post.data.tags.map((tag) => <span class="badge badge-ghost">{tag}</span>)}
+										</div>
+									)}
+									<div class="card-actions mt-6">
+										<a class="btn btn-primary btn-sm" href={`/blog/${post.id}/`}>
+											Read article
+										</a>
+									</div>
+								</div>
+							</article>
+						))}
+					</div>
+				) : (
+					<p class="rounded-box bg-base-100 p-8 text-center opacity-70">
+						No published articles yet.
+					</p>
+				)}
+			</section>
+		</main>
+		<script>
+			const copyEmailButton = document.querySelector('[data-copy-email]');
+			const copyPgpKeyButton = document.querySelector('[data-copy-pgp-key]');
+
+			copyEmailButton?.addEventListener('click', async () => {
+				const email = copyEmailButton.getAttribute('data-copy-email');
+				const label = copyEmailButton.querySelector('[data-copy-label]');
+
+				if (!email || !label) {
+					return;
+				}
+
+				try {
+					await navigator.clipboard.writeText(email);
+					label.textContent = 'Copied';
+
+					setTimeout(() => {
+						label.textContent = email;
+					}, 1600);
+				} catch {
+					window.location.href = `mailto:${email}`;
+				}
+			});
+
+			copyPgpKeyButton?.addEventListener('click', async () => {
+				const publicKey = copyPgpKeyButton.getAttribute('data-copy-pgp-key');
+				const label = copyPgpKeyButton.querySelector('[data-copy-label]');
+
+				if (!publicKey || !label) {
+					return;
+				}
+
+				try {
+					await navigator.clipboard.writeText(publicKey);
+					label.textContent = 'PGP key copied';
+				} catch {
+					label.textContent = 'Copy failed';
+				}
+
+				setTimeout(() => {
+					label.textContent = 'Copy PGP key';
+				}, 1600);
+			});
+		</script>
+	</body>
+</html>

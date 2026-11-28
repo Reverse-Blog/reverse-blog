@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import SeoHead from '../../components/SeoHead.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import '../../styles/app.css';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+type Props = {
+	post: CollectionEntry<'blog'>;
+};
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<!doctype html>
+<html lang="en" data-theme="dim">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<SeoHead
+			title={`${post.data.title} | Reverse`}
+			description={post.data.description}
+			type="article"
+			publishedTime={post.data.pubDate}
+			author={post.data.author}
+			tags={post.data.tags}
+		/>
+	</head>
+	<body class="flex min-h-screen flex-col bg-base-200 text-base-content">
+		<main class="mx-auto w-full max-w-5xl flex-1 px-4 pb-12 pt-6 sm:px-6 sm:pt-12">
+			<SiteHeader />
+			<a class="link link-primary text-sm" href="/">← Back to all articles</a>
+			<article class="mt-8">
+				<header class="border-b border-base-content/10 pb-8">
+					<div class="flex flex-wrap items-center gap-2 text-sm opacity-60">
+						<time datetime={post.data.pubDate.toISOString()}>
+							{post.data.pubDate.toLocaleDateString('en', {
+								month: 'long',
+								day: 'numeric',
+								year: 'numeric',
+							})}
+						</time>
+						<span aria-hidden="true">·</span>
+						<span>{post.data.author}</span>
+					</div>
+					<h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{post.data.title}</h1>
+					<p class="mt-4 text-xl leading-relaxed opacity-70">{post.data.description}</p>
+					{post.data.tags.length > 0 && (
+						<div class="mt-5 flex flex-wrap gap-2">
+							{post.data.tags.map((tag) => <span class="badge badge-ghost">{tag}</span>)}
+						</div>
+					)}
+				</header>
+				<div class="article-content mt-10">
+					<Content />
+				</div>
+			</article>
+		</main>
+	</body>
+</html>

@@ -1,0 +1,22 @@
+<script>
+	const workerUrl = 'https://visitor.reverse.blog';
+
+	const referrer = document.referrer ? new URL(document.referrer).origin : '';
+
+	fetch(workerUrl, {
+		method: 'POST',
+		headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+		body: JSON.stringify({
+			url: window.location.href,
+			languages: navigator.languages,
+			referrer,
+		}),
+		keepalive: true,
+	})
+		.then((response) => {
+			if (!response.ok) {
+				console.error('Visit notification failed:', response.status);
+			}
+		})
+		.catch(() => console.error('Visit notification could not reach the server.'));
+</script>

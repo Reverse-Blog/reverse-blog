@@ -1,0 +1,13 @@
+name = "visitor-bot"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+[[ratelimits]]
+name = "VISITOR_LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "TOTAL_LIMIT"
+namespace_id = "1002"
+simple = { limit = 600, period = 60 }
