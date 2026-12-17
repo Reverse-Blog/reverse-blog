@@ -27,8 +27,7 @@ interface Project {
 
 interface ExperienceEntry {
 	start: string;
-	end?: string;
-	openEnded?: boolean;
+	end: string;
 	company: string;
 	role: string;
 	summary: string;
@@ -106,20 +105,20 @@ const contacts: Contact[] = [
 
 const experience: ExperienceEntry[] = [
 	{
-		start: 'Jun 2026',
-		openEnded: true,
-		company: 'Dolphin Anty',
-		role: 'Stealth research',
-		summary:
-			'Reversed anti-bot systems after the product (custom chromium) leaked something, and the clients received blocks. Worked with Chromium Engineers providing them the leaks and specific patches they can make. Recent work: hcaptcha hsw reversal for Discord (wasm/js) after the clients could not join servers or create/login accounts and received infinite captchas',
-	},
-	{
-		start: 'Jun 2026',
-		openEnded: true,
+		start: 'May 2026',
+		end: 'Nov 2026',
 		company: 'Kameleo',
 		role: 'Stealth research',
 		summary:
-			'Reversed anti-bot systems to improve chromium/firefox stealth. Same as to Dolphin. Recent work: Reddit blocks/bans, google search (network layer issue), amazon and public checkers: fpjs, creepjs, pixelscan, iphey ...',
+			'Reversed anti-bot systems after the product (custom chromium/firefox) leaked something, and the clients received blocks. Worked with chromium engineers providing them the leaks and specific patches they can make. Recent work: reddit blocks/bans, google search (network layer issue), amazon and public checkers: fpjs, creepjs, pixelscan, iphey ...',
+	},
+	{
+		start: 'Jun 2026',
+		end: 'Sep 2026',
+		company: 'Dolphin Anty',
+		role: 'Stealth research',
+		summary:
+			'Same as at Kameleo, for their custom chromium. Recent work: hcaptcha hsw reversal for Discord (wasm/js) after the clients could not join servers or create/login accounts and received infinite captchas',
 	},
 	{
 		start: 'Nov 2024',
@@ -310,48 +309,14 @@ const dateFormatter = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZ
 							<li class="grid sm:grid-cols-[7.5rem_minmax(0,1fr)]">
 								<div class="pb-1.5 font-mono text-xs sm:pt-1.5">
 									<p class="flex items-center gap-2 sm:hidden">
-										<span class={entry.end ? 'text-base-content/60' : 'text-base-content/85'}>{entry.start}</span>
-										{(entry.end || entry.openEnded) && (
-											<span
-												aria-hidden="true"
-												class:list={[
-													'h-px w-3 bg-linear-to-r',
-													entry.end
-														? 'from-base-content/20 to-base-content/50'
-														: 'from-base-content/50 to-base-content/15',
-												]}
-											/>
-										)}
-										{entry.end && <span class="text-base-content/85">{entry.end}</span>}
-										{entry.openEnded && (
-											<span aria-hidden="true" class="flex gap-[3px]">
-												{[0, 1, 2].map(() => (
-													<span class="size-[3px] rounded-full bg-base-content/45" />
-												))}
-											</span>
-										)}
+										<span class="text-base-content/60">{entry.start}</span>
+										<span aria-hidden="true" class="h-px w-3 bg-linear-to-r from-base-content/20 to-base-content/50" />
+										<span class="text-base-content/85">{entry.end}</span>
 									</p>
 									<div class="hidden flex-col items-center leading-none sm:inline-flex">
-										{entry.end && <span class="text-base-content/85">{entry.end}</span>}
-										{entry.openEnded && (
-											<span aria-hidden="true" class="flex h-3 items-center gap-[3px]">
-												{[0, 1, 2].map(() => (
-													<span class="size-[3px] rounded-full bg-base-content/45" />
-												))}
-											</span>
-										)}
-										{(entry.end || entry.openEnded) && (
-											<span
-												aria-hidden="true"
-												class:list={[
-													'my-1.5 h-2.5 w-px bg-linear-to-b',
-													entry.end
-														? 'from-base-content/50 to-base-content/20'
-														: 'from-base-content/15 to-base-content/50',
-												]}
-											/>
-										)}
-										<span class={entry.end ? 'text-base-content/55' : 'text-base-content/85'}>{entry.start}</span>
+										<span class="text-base-content/85">{entry.end}</span>
+										<span aria-hidden="true" class="my-1.5 h-2.5 w-px bg-linear-to-b from-base-content/50 to-base-content/20" />
+										<span class="text-base-content/55">{entry.start}</span>
 									</div>
 								</div>
 								<div class="relative pb-8 sm:border-l sm:border-base-content/10 sm:pl-5">
