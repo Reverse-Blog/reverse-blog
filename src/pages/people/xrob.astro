@@ -1,0 +1,482 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import SectionRule from '../../components/SectionRule.astro';
+import SeoHead from '../../components/SeoHead.astro';
+import avatar from '../../assets/xrob.png';
+import '../../styles/app.css';
+
+interface Contact {
+	name: string;
+	value: string;
+	href: string;
+	iconPath: string;
+}
+
+interface Feature {
+	label: string;
+	text: string;
+}
+
+interface Project {
+	name: string;
+	description: string;
+	visibility: 'public' | 'private';
+	href?: string;
+}
+
+interface ExperienceEntry {
+	start: string;
+	end?: string;
+	openEnded?: boolean;
+	company: string;
+	role: string;
+	summary: string;
+	features?: Feature[];
+	tags?: string[];
+}
+
+const profile = {
+	name: 'Rob',
+	handle: 'xrob',
+	topics: ['reverse engineer', 'anti-bot', 'anti-fraud', 'browser patching'],
+	timezone: 'UTC+2',
+	blogNote:
+		'Working on security research that touches real systems. Not 3 page explainers. Nothing made with a "/goal" prompt',
+	blogCollaboration:
+		"Where it makes sense I'll collab with real companies and other researchers",
+};
+
+const blogAreas: Feature[] = [
+	{
+		label: 'web',
+		text: 'reversing & finding new ways to tell bots from people now that AI agents browse for them',
+	},
+	{
+		label: 'threat intel',
+		text: 'proxy networks, account farms and stolen sessions behind bots and fraud',
+	},
+	{
+		label: 'ai / ml',
+		text: 'where models really help in security (e.g catching deepfakes and forged documents in identity checks)',
+	},
+	{
+		label: 'android / ios',
+		text: "device attestation, root and jailbreak detection, request signing, reversing API's of apps for data extraction",
+	},
+	{
+		label: 'malware',
+		text: 'early steps .. starting with simple things: infostealers and malicious extensions',
+	},
+	{
+		label: 'anti-cheat',
+		text: 'on android and windows. kernel access is tightening and cheats are moving to hardware and AI, so this field is about to change a lot',
+	},
+];
+
+const contacts: Contact[] = [
+	{
+		name: 'Email',
+		value: 'robert.cataraga@gmail.com',
+		href: 'mailto:robert.cataraga@gmail.com',
+		iconPath:
+			'M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z',
+	},
+	{
+		name: 'Telegram',
+		value: '@itsakamai',
+		href: 'https://t.me/itsakamai',
+		iconPath: 'M2.01 21 23 12 2.01 3 2 10l15 2-15 2z',
+	},
+	{
+		name: 'LinkedIn',
+		value: 'linkedin.com/in/xrob',
+		href: 'https://www.linkedin.com/in/xrob/',
+		iconPath:
+			'M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.45H4.96V9h2.97v9.45ZM6.45 7.71a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12 10.74h-2.96v-4.6c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44v4.68H9.2V9h2.85v1.29h.04c.4-.74 1.37-1.52 2.82-1.52 3.01 0 3.57 1.98 3.57 4.55v5.13Z',
+	},
+	{
+		name: 'GitHub',
+		value: 'github.com/rxob',
+		href: 'https://github.com/rxob',
+		iconPath:
+			'M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.75-1.32-3.75-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.42.11-2.96 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.67.11 2.96.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z',
+	},
+];
+
+const experience: ExperienceEntry[] = [
+	{
+		start: 'Jun 2026',
+		openEnded: true,
+		company: 'Dolphin Anty',
+		role: 'Stealth research',
+		summary:
+			'Reversed anti-bot systems after the product (custom chromium) leaked something, and the clients received blocks. Worked with Chromium Engineers providing them the leaks and specific patches they can make. Recent work: hcaptcha hsw reversal for Discord (wasm/js) after the clients could not join servers or create/login accounts and received infinite captchas',
+	},
+	{
+		start: 'Jun 2026',
+		openEnded: true,
+		company: 'Kameleo',
+		role: 'Stealth research',
+		summary:
+			'Reversed anti-bot systems to improve chromium/firefox stealth. Same as to Dolphin. Recent work: Reddit blocks/bans, google search (network layer issue), amazon and public checkers: fpjs, creepjs, pixelscan, iphey ...',
+	},
+	{
+		start: 'Nov 2024',
+		end: 'Apr 2026',
+		company: 'OverpoweredJS',
+		role: 'Fingerprinting engine and backend',
+		summary:
+			'Built and ran the engine that decides whether two visits come from the same device, and the whole backend around it',
+		features: [
+			{
+				label: 'matching / fingerprint',
+				text: 'Elasticsearch engine with a separate weight for each of 400+ signals and a minimum-match threshold, followed by a precise re-scoring pass over the candidates. Custom rules for improbable matches. Lot of research in source code and docs was required for our usecase and speed',
+			},
+			{
+				label: 'size, speed',
+				text: 'Achieved 50-100ms response + network latiency. 10+ paying customers. 100k traffic per day, millions of saved sessions',
+			},
+			{
+				label: 'platform',
+				text: 'Was responsible fully for front and backend: accounts, projects, api keys, payment configuration, webhooks, custom domains with auto-issued certificates, cloudflare workers for first-party proxying ... a lot more',
+			},
+			{
+				label: 'explorer',
+				text: 'An internal tool to browse and compare every fingerprint, cluster, account and origin',
+			},
+			{
+				label: 'signals',
+				text: 'Research for finding and testing new fp and bot signals',
+			},
+		],
+		tags: [
+			'elasticsearch',
+			'clickhouse',
+			'mongodb',
+			'redis',
+			'cloudflare workers',
+			'docker',
+		],
+	},
+	{
+		start: 'Jun 2023',
+		end: 'Jun 2024',
+		company: 'Crawless',
+		role: 'Software engineer',
+		summary:
+			'A web scraping and automation platform, no longer active: a desktop IDE with its own anti-detect browser, a marketplace of ready-made workflows, and distributed runners. Worked mostly on the product itself, the desktop app and the website. This is where I learned how scraping and bot detection work in practice.',
+	},
+];
+
+const projects: Project[] = [
+	{
+		name: 'akamai-deob',
+		description: 'Custom deobfuscator for Akamai SBSD and sensor scripts',
+		visibility: 'public',
+		href: 'https://github.com/rxob/akamai-deob',
+	},
+	{
+		name: 'Reversing popular anti bots',
+		description:
+			'datadome, px, kasada, castle, hcaptcha, cf, verisoul and public checkers (e.g fpjs, iphey, ...etc)',
+		visibility: 'private',
+	},
+	{
+		name: 'Anti-bot in production',
+		description: 'Work at OverpoweredJS, still under NDA',
+		visibility: 'private',
+	},
+	{
+		name: 'Shopee scraper',
+		description:
+			"Reversed both the web and the android apps, then built a local setup where AI workflows pick up every new version and update things on their own. Focused on search, categories, shops, products, reviews and trending pages. A lot of that sits behind a login wall though, and it wasn't scaled",
+		visibility: 'private',
+	},
+];
+
+const posts = (
+	await getCollection('blog', ({ data }) => !data.draft && data.author === profile.handle)
+).sort((first, second) => second.data.pubDate.valueOf() - first.data.pubDate.valueOf());
+
+const postCountLabel = posts.length === 1 ? '1 post' : `${posts.length} posts`;
+const blogStatusLabel = posts.length > 0 ? postCountLabel : 'coming soon';
+const publicProjectCount = projects.filter((project) => project.visibility === 'public').length;
+const projectCountLabel = `${publicProjectCount} public · ${projects.length - publicProjectCount} private`;
+const lastBuiltDate = new Date().toISOString().slice(0, 10);
+const dateFormatter = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+
+<!doctype html>
+<html lang="en" data-theme="carbon">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<SeoHead
+			title="Rob"
+			description="Rob (@xrob) is a web reverse engineer working on anti-bot systems, browser fingerprinting and stealth browsers."
+		/>
+	</head>
+	<body class="min-h-screen bg-base-200 text-base-content">
+		<main class="mx-auto w-full max-w-[46rem] px-3 sm:px-6">
+			<div class="border-x border-base-content/10">
+				<section aria-label="Profile" class="intro-grid">
+					<div class="px-5 pb-9 pt-6 sm:px-8">
+						<nav aria-label="Breadcrumb" class="font-mono text-xs text-base-content/60">
+							<a class="link text-base-content" href="/">reverse.blog</a>
+							<span> / people / </span>
+							<a class="link text-base-content" href="/people/xrob/" aria-current="page">{profile.handle}</a>
+						</nav>
+
+						<div class="mt-9 flex items-center gap-4">
+							<Image
+								class="size-16 rounded-box border border-base-content/10"
+								src={avatar}
+								alt=""
+								width={64}
+								height={64}
+								densities={[1, 2]}
+								format="webp"
+								loading="eager"
+								fetchpriority="high"
+							/>
+							<div>
+								<h1 class="text-3xl font-bold leading-none tracking-tight">{profile.name}</h1>
+								<p class="mt-1.5 font-mono text-sm text-primary">@{profile.handle}</p>
+							</div>
+						</div>
+
+						<ul class="mt-6 flex flex-wrap gap-x-2.5 gap-y-1 font-mono text-sm text-base-content/85">
+							{profile.topics.map((topic, index) => (
+								<li class="flex gap-x-2.5">
+									{index > 0 && <span aria-hidden="true" class="text-primary/70">/</span>}
+									{topic}
+								</li>
+							))}
+						</ul>
+
+						<div class="mt-6 flex flex-wrap items-center gap-2">
+							{contacts.map((contact) => (
+								<a class="btn btn-soft btn-sm" href={contact.href} rel="me noopener noreferrer">
+									<svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 fill-current">
+										<path d={contact.iconPath} />
+									</svg>
+									{contact.name}
+								</a>
+							))}
+							<span class="ml-1 font-mono text-xs text-base-content/60">{profile.timezone}</span>
+						</div>
+					</div>
+				</section>
+
+				<SectionRule label="01 / blog" note={blogStatusLabel} highlightNote={posts.length === 0} />
+				<section aria-label="Blog" class="px-5 pb-9 sm:px-8">
+					<p class="mt-5 max-w-xl text-base-content/80">{profile.blogNote}</p>
+
+					<p class="mt-7 font-mono text-xs text-base-content/60">looking into</p>
+					<dl class="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-y-2.5">
+						{blogAreas.map((area) => (
+							<>
+								<dt class="mt-2.5 font-mono text-xs text-secondary first:mt-0 sm:mt-0 sm:pt-0.5">{area.label}</dt>
+								<dd class="text-base-content/60">{area.text}</dd>
+							</>
+						))}
+					</dl>
+
+					<p class="mt-6 max-w-xl text-sm text-base-content/60">{profile.blogCollaboration}</p>
+
+					{posts.length > 0 && (
+						<ul class="mt-6">
+							{posts.map((post) => (
+								<li class="border-b border-base-content/10 py-3 last:border-b-0">
+									<a class="font-semibold hover:text-primary" href={`/blog/${post.id}/`}>
+										{post.data.title}
+									</a>
+									<p class="mt-1 font-mono text-xs text-base-content/60">
+										<time datetime={post.data.pubDate.toISOString()}>
+											{dateFormatter.format(post.data.pubDate)}
+										</time>
+									</p>
+								</li>
+							))}
+						</ul>
+					)}
+				</section>
+
+				<SectionRule label="02 / experience" note="newest first" />
+				<section aria-label="Experience" class="px-5 pb-2 sm:px-8">
+					<ol class="mt-8">
+						{experience.map((entry) => (
+							<li class="grid sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+								<div class="pb-1.5 font-mono text-xs sm:pt-1.5">
+									<p class="flex items-center gap-2 sm:hidden">
+										<span class={entry.end ? 'text-base-content/60' : 'text-base-content/85'}>{entry.start}</span>
+										{(entry.end || entry.openEnded) && (
+											<span
+												aria-hidden="true"
+												class:list={[
+													'h-px w-3 bg-linear-to-r',
+													entry.end
+														? 'from-base-content/20 to-base-content/50'
+														: 'from-base-content/50 to-base-content/15',
+												]}
+											/>
+										)}
+										{entry.end && <span class="text-base-content/85">{entry.end}</span>}
+										{entry.openEnded && (
+											<span aria-hidden="true" class="flex gap-[3px]">
+												{[0, 1, 2].map(() => (
+													<span class="size-[3px] rounded-full bg-base-content/45" />
+												))}
+											</span>
+										)}
+									</p>
+									<div class="hidden flex-col items-center leading-none sm:inline-flex">
+										{entry.end && <span class="text-base-content/85">{entry.end}</span>}
+										{entry.openEnded && (
+											<span aria-hidden="true" class="flex h-3 items-center gap-[3px]">
+												{[0, 1, 2].map(() => (
+													<span class="size-[3px] rounded-full bg-base-content/45" />
+												))}
+											</span>
+										)}
+										{(entry.end || entry.openEnded) && (
+											<span
+												aria-hidden="true"
+												class:list={[
+													'my-1.5 h-2.5 w-px bg-linear-to-b',
+													entry.end
+														? 'from-base-content/50 to-base-content/20'
+														: 'from-base-content/15 to-base-content/50',
+												]}
+											/>
+										)}
+										<span class={entry.end ? 'text-base-content/55' : 'text-base-content/85'}>{entry.start}</span>
+									</div>
+								</div>
+								<div class="relative pb-8 sm:border-l sm:border-base-content/10 sm:pl-5">
+									<span
+										aria-hidden="true"
+										class="absolute -left-1 top-2 hidden size-[7px] border border-base-content/50 bg-base-200 sm:block"
+									/>
+									<h3 class="font-semibold">
+										{entry.company}
+										<span class="font-normal text-base-content/60"> · {entry.role}</span>
+									</h3>
+									<p class="mt-1 text-sm text-base-content/60">{entry.summary}</p>
+
+									{entry.features && (
+										<dl class="mt-3 grid gap-x-3 gap-y-2 text-sm sm:grid-cols-[5.5rem_minmax(0,1fr)]">
+											{entry.features.map((feature) => (
+												<>
+													<dt class="font-mono text-xs text-secondary sm:pt-0.5">{feature.label}</dt>
+													<dd class="text-base-content/60">{feature.text}</dd>
+												</>
+											))}
+										</dl>
+									)}
+
+									{entry.tags && (
+										<ul class="mt-4 flex flex-wrap gap-1.5">
+											{entry.tags.map((tag) => (
+												<li class="badge badge-outline badge-sm border-base-content/15 font-mono text-base-content/60">
+													{tag}
+												</li>
+											))}
+										</ul>
+									)}
+								</div>
+							</li>
+						))}
+					</ol>
+				</section>
+
+				<SectionRule label="03 / projects" note={projectCountLabel} />
+				<section aria-label="Projects" class="px-5 pb-7 sm:px-8">
+					<ul class="mt-4">
+						{projects.map((project) => (
+							<li class="flex items-start justify-between gap-4 border-b border-base-content/10 py-3 last:border-b-0">
+								<div class="min-w-0">
+									{project.href ? (
+										<a
+											class="link link-primary link-hover font-semibold"
+											href={project.href}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											{project.name} →
+										</a>
+									) : (
+										<p class="font-semibold">{project.name}</p>
+									)}
+									<p class="mt-0.5 text-sm text-base-content/60">{project.description}</p>
+								</div>
+								<span
+									class:list={[
+										'badge badge-outline badge-sm mt-1 shrink-0 font-mono',
+										project.visibility === 'public'
+											? 'border-primary/50 text-primary'
+											: 'border-base-content/15 text-base-content/60',
+									]}
+								>
+									{project.visibility}
+								</span>
+							</li>
+						))}
+					</ul>
+				</section>
+
+				<SectionRule label="04 / contact" />
+				<section aria-label="Contact" class="px-5 pb-7 sm:px-8">
+					<dl class="mt-4">
+						{contacts.map((contact) => (
+							<div class="grid grid-cols-[6.5rem_minmax(0,1fr)] sm:grid-cols-[7.5rem_minmax(0,1fr)] border-b border-base-content/10 py-2.5 last:border-b-0">
+								<dt class="font-mono text-xs lowercase leading-6 text-base-content/60">{contact.name}</dt>
+								<dd>
+									<a class="link link-hover break-all text-sm" href={contact.href} rel="me noopener noreferrer">
+										{contact.value} →
+									</a>
+								</dd>
+							</div>
+						))}
+					</dl>
+				</section>
+
+				<SectionRule variant="stamp" label={`$Id: people/${profile.handle} ${lastBuiltDate} $`} />
+				<div class="h-6"></div>
+			</div>
+		</main>
+	</body>
+</html>
+
+<style>
+	.intro-grid {
+		position: relative;
+		container-type: inline-size;
+	}
+
+	.intro-grid::before {
+		--grid-line: color-mix(in oklab, var(--color-base-content) 8%, transparent);
+		--grid-cell: calc((100cqw + 1px) / 8);
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background-image:
+			linear-gradient(var(--grid-line) 1px, transparent 1px),
+			linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+		background-size: var(--grid-cell) var(--grid-cell);
+		background-position: -1px -1px;
+		mask-image: linear-gradient(to bottom, #000 35%, transparent 92%);
+	}
+
+	.intro-grid > * {
+		position: relative;
+	}
+
+	@media (min-width: 40rem) {
+		.intro-grid::before {
+			--grid-cell: calc((100cqw + 1px) / 16);
+		}
+	}
+</style>

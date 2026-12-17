@@ -3,6 +3,41 @@
   themes: light --default, dark --prefersdark, dim;
 }
 
+@plugin "daisyui/theme" {
+  name: "carbon";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  --color-base-100: #171412;
+  --color-base-200: #0c0b0a;
+  --color-base-300: #070605;
+  --color-base-content: #ebe6e1;
+  --color-primary: #ff6b4a;
+  --color-primary-content: #1c0a05;
+  --color-secondary: #e8c170;
+  --color-secondary-content: #1f1705;
+  --color-accent: #9aa7b1;
+  --color-accent-content: #0f1316;
+  --color-neutral: #171412;
+  --color-neutral-content: #ebe6e1;
+  --color-info: #7dc4e4;
+  --color-info-content: #06151c;
+  --color-success: #8fd19e;
+  --color-success-content: #07180c;
+  --color-warning: #e8c170;
+  --color-warning-content: #1f1705;
+  --color-error: #ff8a80;
+  --color-error-content: #1f0806;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
 .article-content {
   line-height: 1.8;
 }
