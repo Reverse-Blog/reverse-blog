@@ -49,6 +49,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 					id="root-video"
 					width="560"
 					height="315"
+					autoplay
+					muted
+					playsinline
 					controls
 					preload="metadata"
 					aria-label="I Live For This S*** | Mr. Robot"
