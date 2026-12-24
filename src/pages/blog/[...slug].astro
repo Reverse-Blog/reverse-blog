@@ -26,6 +26,7 @@ const { Content } = await render(post);
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="/simple.css" />
+		<script is:inline src="/relative-time.js" defer></script>
 		<SeoHead
 			title={`${post.data.title} | Reverse`}
 			description={post.data.description}
@@ -44,7 +45,7 @@ const { Content } = await render(post);
 				<header>
 					<h1>{post.data.title}</h1>
 					<p>
-						<time datetime={post.data.pubDate.toISOString()}>
+						<time datetime={post.data.pubDate.toISOString()} data-relative-time>
 							{post.data.pubDate.toLocaleDateString('en', {
 								month: 'long',
 								day: 'numeric',

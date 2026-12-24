@@ -54,8 +54,8 @@ figcaption {
 	font-size: 0.9rem;
 }
 
-.intro {
-	margin: 1.5rem 0 2rem;
+.site-header .intro {
+	margin-top: 0.75rem;
 }
 
 section {

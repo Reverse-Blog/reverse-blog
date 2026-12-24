@@ -3,9 +3,9 @@ import { getCollection } from 'astro:content';
 import SeoHead from '../components/SeoHead.astro';
 
 const projects = [
+	{ name: 'Reverse Blog', description: 'Research on technology, security, and more.' },
 	{ name: 'Eagle', description: 'Public information about companies and products.' },
 	{ name: 'Visor', description: 'Discovery of internet-facing network assets.' },
-	{ name: 'Reverse Blog', description: 'Research into browsers, operating systems, and networks.' },
 	{ name: 'Glasshouse', description: 'A browser sandbox for studying JavaScript and website APIs.' },
 	{ name: 'Wobfus', description: 'A playground for editing and obfuscating JavaScript.' },
 ];
@@ -30,6 +30,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="/simple.css" />
+		<script is:inline src="/relative-time.js" defer></script>
 		<SeoHead
 			title="Reverse / cybersecurity research"
 			description="Independent research into reverse engineering, browsers, operating systems, and networks."
@@ -39,6 +40,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 		<header class="site-header">
 			<h1>Reverse</h1>
 			<p><a href="mailto:we@reverse.blog">we@reverse.blog</a></p>
+			<p class="intro">Notes from a team studying how complex systems work, from browsers and networks to the businesses behind them.</p>
 		</header>
 
 		<main>
@@ -56,8 +58,6 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 				</video>
 				<figcaption><cite>Mr. Robot (2015–2019), created by Sam Esmail</cite></figcaption>
 			</figure>
-			<p class="intro">Notes from a team studying how complex systems work, from browsers and networks to the businesses behind them.</p>
-
 			<section id="projects" aria-labelledby="projects-heading">
 				<h2 id="projects-heading">Projects</h2>
 				<ul>
@@ -89,7 +89,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 						{posts.map((post) => (
 							<li>
 								<a href={`/blog/${post.id}/`}>{post.data.title}</a>
-								{' — '}<time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en')}</time>
+								{' — '}<time datetime={post.data.pubDate.toISOString()} data-relative-time>{post.data.pubDate.toLocaleDateString('en')}</time>
 							</li>
 						))}
 					</ul>
