@@ -1,0 +1,107 @@
+:root {
+	color-scheme: dark;
+}
+
+body {
+	box-sizing: border-box;
+	max-width: 74ch;
+	margin: 0;
+	padding: 1.25rem;
+	background: #111317;
+	color: #e6e8eb;
+	font-family: system-ui, sans-serif;
+	line-height: 1.6;
+}
+
+a {
+	color: #9bc2ff;
+}
+
+h1,
+h2,
+h3 {
+	font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+	line-height: 1.25;
+}
+
+.site-header {
+	margin-bottom: 1.5rem;
+}
+
+.site-header h1 {
+	margin: 0;
+}
+
+.site-header p {
+	margin: 0;
+}
+
+figure {
+	margin: 0;
+}
+
+video {
+	display: block;
+	width: 100%;
+	max-width: 560px;
+	height: auto;
+	aspect-ratio: 16 / 9;
+}
+
+figcaption {
+	margin-top: 0.4rem;
+	color: #aeb9c7;
+	font-size: 0.9rem;
+}
+
+.intro {
+	margin: 1.5rem 0 2rem;
+}
+
+section {
+	margin-block: 2rem;
+}
+
+section h2 {
+	margin-bottom: 0.5rem;
+}
+
+ul {
+	margin-top: 0;
+	padding-left: 1.5rem;
+}
+
+li + li {
+	margin-top: 0.4rem;
+}
+
+.post header {
+	margin-bottom: 2rem;
+}
+
+.post header h1 {
+	margin-bottom: 0.5rem;
+}
+
+.post header p {
+	margin-block: 0.5rem;
+}
+
+.post h2,
+.post h3 {
+	margin-top: 2rem;
+}
+
+.post p,
+.post li {
+	max-width: 70ch;
+}
+
+.post pre {
+	overflow-x: auto;
+}
+
+.post img {
+	max-width: 100%;
+	height: auto;
+}
