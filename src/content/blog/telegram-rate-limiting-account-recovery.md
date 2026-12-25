@@ -35,3 +35,7 @@ We don't know Telegram's internals; additional safeguards may prevent keeping th
 A security mechanism shouldn't be judged only by how well it keeps attackers out — but also by what happens when the rightful owner needs to get back in. An authentication system must prevent unlimited code requests *and* ensure those restrictions can't be weaponized against the account owner.
 
 Security isn't just keeping the wrong people out. It's making sure the right person can get back in.
+
+## Update — December 8, 2026
+
+Just over a month after this article was published, Telegram finally launched a dedicated [account recovery page](https://telegram.org/restore) for people who have lost access or suspect someone else is using their account. The page went live on December 7, and Pavel Durov [announced it on December 8](https://teletop.org/en/blog/telegram-account-recovery-restore-page). It gives affected users an official way to request help, though submitting a request does not guarantee recovery.

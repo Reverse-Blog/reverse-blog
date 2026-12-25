@@ -30,6 +30,7 @@ h3 {
 
 .site-header h1 {
 	margin: 0;
+	word-spacing: -0.2em;
 }
 
 .site-header p {
